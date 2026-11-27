@@ -1,0 +1,99 @@
+paths:
+  input_dir: input
+  output_dir: output
+  processed_dir: processed
+  failed_dir: failed
+  logs_dir: logs
+  cache_dir: cache
+
+processing:
+  workers: 1
+  timeout_seconds: 120
+  move_processed: false
+  move_failed: true
+  skip_existing: false
+  force: false
+  watch_interval_seconds: 2.0
+  formats:
+    - json
+  extract_images: true
+  extract_tables_csv: false
+  flat: false
+  no_content: false
+  max_depth: 3
+
+logging:
+  level: INFO
+  max_bytes: 5242880
+  backup_count: 3
+
+cleaning:
+  repeated_header_footer_min_ratio: 0.50
+  header_zone_ratio: 0.12
+  footer_zone_ratio: 0.12
+  strip_page_numbers: true
+  strip_watermarks: true
+  strip_disclaimers: true
+  disclaimer_min_ratio: 0.40
+  watermark_min_ratio: 0.50
+  dehyphenate: true
+  normalize_unicode: true
+  fix_ligatures: true
+
+heading:
+  prefer_bookmarks: true
+  confidence_threshold: 0.55
+  size_cluster_tolerance: 0.6
+  max_heading_words: 18
+  max_heading_chars: 180
+  merge_consecutive_lines: true
+  merge_line_gap_ratio: 1.5
+  center_tolerance_ratio: 0.15
+  vertical_gap_multiplier: 1.35
+  min_all_caps_alpha_chars: 4
+  numbering_overrides_size: true
+  weights:
+    font_size: 0.35
+    bold: 0.22
+    numbering: 0.22
+    all_caps: 0.10
+    short_length: 0.08
+    no_trailing_period: 0.07
+    vertical_gap: 0.10
+    centered: 0.06
+    font_change: 0.08
+    color_change: 0.05
+  penalties:
+    trailing_period: 0.20
+    too_long: 0.35
+    italic_only_body_size: 0.10
+
+hierarchy:
+  fix_level_jumps: true
+  create_preamble: true
+  preamble_title: Preamble
+
+content:
+  detect_columns: true
+  column_gap_min_pt: 18.0
+  column_gutter_tolerance: 0.05
+  quote_indent_min_pt: 18.0
+  footnote_max_size_ratio: 0.88
+  footnote_bottom_zone_ratio: 0.22
+  code_font_keywords:
+    - courier
+    - consolas
+    - monaco
+    - menlo
+    - mono
+    - code
+    - inconsolata
+    - fixed
+    - typewriter
+    - dejavu sans mono
+    - liberation mono
+  table_fallback_pdfplumber: true
+  table_min_rows: 2
+  table_min_cols: 2
+  image_min_width: 16
+  image_min_height: 16

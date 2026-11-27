@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+logs/*.log*
+cache/*.json
+output/
+processed/
+failed/
+!input/sample*.pdf
+!output/json/sample*.json
+!output/markdown/sample*.md
+!output/index.json
